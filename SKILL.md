@@ -16,7 +16,7 @@ description: >-
 
 Standardized, client-agnostic troubleshooting workflow for **TOTVS Smart View (`TReports`)** integrated with **TOTVS Protheus 12** (all localizations, with focus on Mercado Internacional / LATAM).
 
-> Combine with the `tdn-explorer` skill whenever checking module-specific Smart View report availability or recent LIB/Backoffice fixes.
+> When verifying module-specific TDN pages listed in [tdn-and-error-catalog.md](./references/tdn-and-error-catalog.md), open `https://tdn.totvs.com/pages/viewpage.action?pageId=<ID>` (or use `tdn-explorer` if installed).
 
 ---
 
@@ -44,11 +44,11 @@ Map the symptom reported by the user before guessing or restarting services:
 ### Step 1 — Analyze Logs First (Automated)
 Always run the bundled helper script on the client's `rest_sv` and WebApp (`rs1`) console logs before proposing restarts or INI edits:
 
-```powershell
-python "<skill-root>/scripts/analyze_sv_logs.py" "<path/to/console_rest_sv.log>" "<path/to/console_rs1.log>"
+```bash
+python scripts/analyze_sv_logs.py "<path/to/console_rest_sv.log>" "<path/to/console_rs1.log>"
 ```
 
-*(Resolve `<skill-root>` to the directory containing this `SKILL.md`.)*
+*(Run from the skill directory, or prefix `scripts/analyze_sv_logs.py` with this skill's folder path.)*
 
 What the script checks automatically (safely stripping `\x00` NUL padding from 50 MB AppServer 24.3 logs and decoding `cp1252`):
 - Exact **`THREAD ERROR`** blocks: timestamp, user (`CUSERNAME`), routine/source `.tlpp` + compile date + line number, full call stack, environment, LIB/AppServer/DBAccess versions.
@@ -67,7 +67,7 @@ When the client shares their REST INI, verify every key against official TDN rul
 - Remind the user to always preserve each environment's own ports, service name, paths, and DB alias when replicating between `DEV`/`TEST`/`PROD`.
 
 ### Step 3 — Cross-Check TDN & Backoffice Changelogs
-- Use `tdn-explorer` with the official module index IDs in [tdn-and-error-catalog.md](./references/tdn-and-error-catalog.md) to verify:
+- Use the official module index IDs in [tdn-and-error-catalog.md](./references/tdn-and-error-catalog.md) (`https://tdn.totvs.com/pages/viewpage.action?pageId=<ID>`) to verify:
   1. Whether the report applies to the client's country (`Todos` / `Localizaciones` vs `Solo Brasil`).
   2. Whether `Relatório` (PDF), `Visão de Dados` (VD), and/or `Tabela Dinâmica` (TD) exist by standard design.
   3. Whether the failing `.tlpp` or LIB encode bug already has a published fix (e.g., `LIB 20261123` `DFRM3-7255`).

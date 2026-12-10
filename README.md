@@ -1,6 +1,6 @@
 # smartview-protheus-diagnostics
 
-Skill de **Antigravity** (y script utilitario en Python) para diagnosticar errores de **TOTVS Smart View (`TReports`)** integrado con **TOTVS Protheus 12**, auditar archivos `appserver_rest_sv.ini`, analizar logs de AppServer REST 2.0 / WebApp y preparar tickets listos para la **Central do Cliente TOTVS**.
+Skill multiplataforma compatible con **Claude Code**, **Claude.ai / Claude Desktop** y **Antigravity** (siguiendo el estándar abierto *Agent Skills*), más un script utilitario en Python para diagnosticar errores de **TOTVS Smart View (`TReports`)** integrado con **TOTVS Protheus 12**, auditar `appserver_rest_sv.ini`, analizar logs de AppServer REST 2.0 / WebApp y redactar tickets listos para la **Central do Cliente TOTVS**.
 
 ## Qué incluye
 
@@ -9,9 +9,41 @@ Skill de **Antigravity** (y script utilitario en Python) para diagnosticar error
 - **`references/tdn-and-error-catalog.md`** — Catálogo de IDs oficiales de TDN (índices Smart View por módulo, configuración REST 2.0, `Instances`, timeouts, `Stateless`, `LIB 20261016` / `20261123`, `RpoCustom` y resolución de idiomas).
 - **`references/totvs-ticket-templates.md`** — Mapa de ruteo (`PRODUCTO` / `MÓDULO` / `AGRUPADOR`) en Central do Cliente TOTVS, plantilla lista para copiar/pegar y esquema recomendado de Excel de validación (`¿SACA PDF?`, `¿SACA EXCEL?`, `¿TICKET TÉCNICO?`, `¿TICKET IDIOMA?`).
 
-## Instalación para colegas (Antigravity)
+---
 
-### Opción 1 — Global (disponible en todos los proyectos y chats)
+## Instalación en Claude Code
+
+### Global (todos tus proyectos)
+
+**Windows (PowerShell):**
+```powershell
+git clone https://github.com/SerresLegend/smartview-protheus-diagnostics.git "$HOME\.claude\skills\smartview-protheus-diagnostics"
+```
+
+**macOS / Linux:**
+```bash
+git clone https://github.com/SerresLegend/smartview-protheus-diagnostics.git ~/.claude/skills/smartview-protheus-diagnostics
+```
+
+### Solo en un proyecto
+```bash
+git clone https://github.com/SerresLegend/smartview-protheus-diagnostics.git .claude/skills/smartview-protheus-diagnostics
+```
+
+Uso en Claude Code: se activa automáticamente al pedir diagnóstico de Smart View / logs de Protheus, o manualmente con `/smartview-protheus-diagnostics`.
+
+---
+
+## Instalación en Claude.ai / Claude Desktop
+
+1. Descargá el repositorio como ZIP (o generá un ZIP con la carpeta `smartview-protheus-diagnostics/` conteniendo `SKILL.md`, `scripts/` y `references/`).
+2. En **Claude.ai** o **Claude Desktop**, ir a **Settings → Capabilities → Skills → Upload skill** y subir el `.zip`.
+
+---
+
+## Instalación en Antigravity
+
+### Global (todos tus proyectos)
 
 **Windows (PowerShell):**
 ```powershell
@@ -23,14 +55,12 @@ git clone https://github.com/SerresLegend/smartview-protheus-diagnostics.git "$H
 git clone https://github.com/SerresLegend/smartview-protheus-diagnostics.git ~/.gemini/config/skills/smartview-protheus-diagnostics
 ```
 
-### Opción 2 — Solo en un proyecto específico
+### Solo en un proyecto
 ```bash
 git clone https://github.com/SerresLegend/smartview-protheus-diagnostics.git .agents/skills/smartview-protheus-diagnostics
 ```
 
-Una vez clonada, Antigravity la descubre automáticamente. En cualquier chat podés adjuntar el log de `rest_sv` / `rs1`, el `appserver_rest_sv.ini` o una captura del error de Smart View y pedir el diagnóstico.
-
-> **Recomendado:** combinar con la skill `tdn-explorer` para consultar en vivo las páginas de TDN citadas en `references/tdn-and-error-catalog.md`.
+---
 
 ## Uso directo del analizador de logs (sin agente)
 
